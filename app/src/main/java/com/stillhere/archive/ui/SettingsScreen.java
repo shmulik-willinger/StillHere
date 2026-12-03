@@ -142,9 +142,11 @@ final class SettingsScreen {
         rule(about);
         row(about, "chat", "Made by " + MainActivity.MAKER, "For feedback, message me on LinkedIn",
             host::openLinkedIn, false);
+        rule(about);
+        row(about, "file", "Terms of use", "Your responsibilities and the app’s limits", host::showTerms, false);
         content.addView(about);
         ui.space(content, 18);
-        TextView note = ui.text("Saved messages and attachments are encrypted on this phone. Hidden previews and messages that don’t produce a notification may be missed.", 13, ui.muted, false);
+        TextView note = ui.text("Saved messages and attachments are encrypted on this phone. Hidden previews and messages that don’t produce a notification may be missed. StillHere is not affiliated with WhatsApp or Meta.", 13, ui.muted, false);
         note.setLineSpacing(ui.dp(3), 1);
         content.addView(note);
         refresh();

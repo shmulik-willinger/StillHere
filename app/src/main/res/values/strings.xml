@@ -1,5 +1,5 @@
 <resources>
     <string name="app_name">StillHere</string>
-    <string name="listener_name">StillHere · WhatsApp archive</string>
+    <string name="listener_name">StillHere · Message archive</string>
     <string name="attachment_open">%1$s · Open</string>
 </resources>

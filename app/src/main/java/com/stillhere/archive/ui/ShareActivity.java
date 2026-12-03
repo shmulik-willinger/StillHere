@@ -15,6 +15,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import com.stillhere.archive.StillHereApp;
+import com.stillhere.archive.data.Terms;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -53,6 +54,11 @@ public final class ShareActivity extends Activity {
         shell.addView(panel, new ScrollView.LayoutParams(Ui.MATCH, Ui.WRAP));
         setContentView(shell);
 
+        if (!app.settings().termsAccepted(Terms.VERSION)) {
+            display("Accept the terms first", "Open StillHere and accept the terms of use, then share the files again.",
+                "Open StillHere", this::openArchive);
+            return;
+        }
         importStarted = state != null && state.getBoolean("import_started");
         if (importStarted) {
             display("Check your saved files", "This import was started. Check Shared files in StillHere for the saved copies.",

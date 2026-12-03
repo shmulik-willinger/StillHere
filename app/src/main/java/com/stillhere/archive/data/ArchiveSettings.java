@@ -121,6 +121,21 @@ public final class ArchiveSettings {
         prefs.edit().putBoolean("lock_enabled", value).apply();
     }
 
+    /** True once the user has accepted this version of the terms of use. */
+    public boolean termsAccepted(int version) {
+        return prefs.getInt("terms_version", 0) >= version;
+    }
+
+    /** When the terms were last accepted, or 0 if they never were. Kept on this phone only. */
+    public long termsAcceptedAt() {
+        return prefs.getLong("terms_accepted_at", 0);
+    }
+
+    public void acceptTerms(int version) {
+        prefs.edit().putInt("terms_version", version)
+            .putLong("terms_accepted_at", System.currentTimeMillis()).apply();
+    }
+
     public long lastCapture() {
         return prefs.getLong("last_capture", 0);
     }

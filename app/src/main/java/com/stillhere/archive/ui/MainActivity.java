@@ -38,6 +38,7 @@ import com.stillhere.archive.capture.WhatsAppListener;
 import com.stillhere.archive.data.Archive;
 import com.stillhere.archive.data.ArchiveSettings;
 import com.stillhere.archive.data.ArchivedAttachment;
+import com.stillhere.archive.data.Terms;
 import com.stillhere.archive.data.WhatsAppFiles;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -1015,6 +1016,12 @@ public final class MainActivity extends Activity {
         archiveScreen = null;
         settingsScreen = null;
         appBar = null;
+        // The terms come before the lock: they hold nothing private, and nothing else opens until they're accepted.
+        if (!settings().termsAccepted(Terms.VERSION)) {
+            root.addView(TermsView.acceptance(ui, this::acceptTerms, this::finish),
+                new LinearLayout.LayoutParams(Ui.MATCH, Ui.MATCH));
+            return;
+        }
         if (!unlocked) {
             renderLock();
             return;
@@ -1033,6 +1040,17 @@ public final class MainActivity extends Activity {
             refreshArchive();
         }
         if (conversation == null) renderNavigation();
+    }
+
+    private void acceptTerms() {
+        settings().acceptTerms(Terms.VERSION);
+        render();
+    }
+
+    void showTerms() {
+        show(new AlertDialog.Builder(this).setTitle("Terms of use")
+            .setView(TermsView.reference(ui, settings().termsAcceptedAt()))
+            .setPositiveButton("Close", null));
     }
 
     private void renderLock() {

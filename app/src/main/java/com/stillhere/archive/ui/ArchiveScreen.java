@@ -218,7 +218,7 @@ final class ArchiveScreen {
         labels.addView(title);
         ui.space(labels, 3);
         String source = conversation.imported() ? "Shared to StillHere"
-            : conversation.business() ? "WhatsApp Business archive" : "WhatsApp archive";
+            : conversation.business() ? "From WhatsApp Business" : "From WhatsApp";
         if (conversation.group()) source += " · Group";
         labels.addView(ui.text(source, 12, ui.muted, false));
         top.addView(labels, new LinearLayout.LayoutParams(0, Ui.WRAP, 1));

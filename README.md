@@ -6,10 +6,14 @@ StillHere is a personal Android archive for incoming WhatsApp and WhatsApp Busin
 
 1. Open this folder in Android Studio. Use Android SDK Platform 36 and JDK 17 or a compatible Gradle JDK.
 2. Build and run the `app` configuration on an Android 10 or newer device. To build from a terminal, run `./gradlew :app:assembleDebug`. The APK is at `app/build/outputs/apk/debug/StillHere.apk`.
-3. Open StillHere. From **Settings**, open Android notification access and enable **StillHere · WhatsApp archive**. On Android builds that mark sideloaded apps as restricted, Android may first require **Allow restricted settings** in StillHere's App info screen.
+3. Open StillHere and accept the terms of use. From **Settings**, open Android notification access and enable **StillHere · Message archive**. On Android builds that mark sideloaded apps as restricted, Android may first require **Allow restricted settings** in StillHere's App info screen.
 4. With WhatsApp in the background, have someone send you a test text. Check that Android shows the preview and that StillHere displays it in **Chats**.
 
 For an offline debug build with Android SDK Platform 36 and Build-Tools 36.0.0 already installed, set `ANDROID_HOME` and `JAVA_HOME` and run `./scripts/build-local-debug.sh`. The script writes `build/local-debug/StillHere.apk`.
+
+## Terms of use
+
+On first launch StillHere shows its terms of use, and the user must tick a consent box before continuing. The terms cover what the app reads, use on the user's own device only, the user's responsibility for saved content, independence from WhatsApp and Meta, and the absence of any warranty. Until the terms are accepted, the archive does not open, notifications are not saved, and shared files are refused. The accepted version and date are stored on the phone and shown under **Settings → About → Terms of use**. The text lives in `app/src/main/java/com/stillhere/archive/data/Terms.java`. Raising `Terms.VERSION` asks every user to accept again.
 
 ## Using the archive
 
@@ -38,3 +42,7 @@ The app uses native Android views and Java 17. It has no server, network permiss
 ## Verification
 
 Run `./gradlew :app:assembleDebug :app:lintDebug` to verify the build. The core device check is to capture a message, have the sender use WhatsApp's **Delete for everyone**, and verify the original text is still visible in StillHere. Repeat with group messages, identical incoming texts, paused capture, and hidden previews. Try both save formats, share files to StillHere, and open a saved file after removing the source. Test that expiry and deletion remove both the text and attached files.
+
+## Trademarks
+
+StillHere is an independent project. It is not affiliated with, endorsed by, or sponsored by WhatsApp LLC or Meta Platforms, Inc. WhatsApp is a trademark of WhatsApp LLC.
