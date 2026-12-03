@@ -1,0 +1,26 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.stillhere.archive'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.stillhere.archive'
+        minSdk 29
+        targetSdk 36
+        versionCode 1
+        versionName '0.1.0'
+    }
+
+    // Name the APK after the app rather than Gradle's default app-debug.apk / app-release.apk.
+    applicationVariants.configureEach { variant ->
+        variant.outputs.configureEach { outputFileName = 'StillHere.apk' }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
