@@ -156,6 +156,11 @@ final class Ui {
         return new Icon(context, name, color);
     }
 
+    /** Changes the color of an icon made by {@link #icon}. */
+    void tint(View icon, int color) {
+        if (icon instanceof Icon drawn) drawn.setColor(color);
+    }
+
     TextView avatar(String title, String key) {
         String[] names = title.trim().split("\\s+");
         String initials = letter(names[0]);
@@ -225,6 +230,12 @@ final class Ui {
             pen.setStrokeCap(Paint.Cap.ROUND);
             pen.setStrokeJoin(Paint.Join.ROUND);
             setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+        }
+
+        void setColor(int color) {
+            if (pen.getColor() == color) return;
+            pen.setColor(color);
+            invalidate();
         }
 
         @Override protected void onDraw(Canvas canvas) {

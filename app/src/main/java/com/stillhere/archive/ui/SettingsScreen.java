@@ -181,8 +181,14 @@ final class SettingsScreen {
         ArchiveSettings.Retention retention = host.settings().retention();
         chats.setText(host.settings().chats().label);
         formats.setText(host.settings().mediaEnabled() ? "All available formats" : "Text only");
-        folders.setText(host.settings().mediaFolders().isEmpty() ? "Not linked · needed to save documents and videos"
-            : "Linked · documents and videos are copied from WhatsApp");
+        boolean linked = !host.settings().mediaFolders().isEmpty();
+        folders.setText(linked ? "Linked · documents and videos are copied from WhatsApp"
+            : "Not linked · needed to save documents and videos");
+        // Red until linked, so the missing step stands out in the list.
+        LinearLayout folderLabels = (LinearLayout) folders.getParent();
+        ((TextView) folderLabels.getChildAt(0)).setTextColor(linked ? ui.ink : ui.danger);
+        folders.setTextColor(linked ? ui.muted : ui.danger);
+        ui.tint(((LinearLayout) folderLabels.getParent()).getChildAt(0), linked ? ui.accent : ui.danger);
         retentionCopy.setText(retention.days == 0 ? retention.label : retention.label + " from the message time");
         refreshing = true;
         pause.setChecked(host.paused());
