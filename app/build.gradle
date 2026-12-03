@@ -10,8 +10,30 @@ android {
         applicationId 'com.stillhere.archive'
         minSdk 29
         targetSdk 36
-        versionCode 1
-        versionName '0.1.0'
+        versionCode 2
+        versionName '1.0.0'
+    }
+
+    // Release builds are signed with the key from scripts/create-release-key.sh, kept outside the repo.
+    def releaseProps = new Properties()
+    def releaseFile = file(System.getenv('STILLHERE_RELEASE_PROPERTIES')
+        ?: "${System.getProperty('user.home')}/.stillhere/release.properties")
+    if (releaseFile.exists()) releaseFile.withInputStream { releaseProps.load(it) }
+    signingConfigs {
+        release {
+            if (releaseProps['storeFile']) {
+                storeFile file(releaseProps['storeFile'])
+                storePassword releaseProps['storePassword']
+                keyAlias releaseProps['keyAlias']
+                keyPassword releaseProps['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig releaseProps['storeFile'] ? signingConfigs.release : null
+        }
     }
 
     // Name the APK after the app rather than Gradle's default app-debug.apk / app-release.apk.

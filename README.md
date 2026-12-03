@@ -11,6 +11,16 @@ StillHere is a personal Android archive for incoming WhatsApp and WhatsApp Busin
 
 For an offline debug build with Android SDK Platform 36 and Build-Tools 36.0.0 already installed, set `ANDROID_HOME` and `JAVA_HOME` and run `./scripts/build-local-debug.sh`. The script writes `build/local-debug/StillHere.apk`.
 
+## Release build
+
+The APK to share with people is the release build. It is not debuggable and is signed with your own release key.
+
+1. Once, run `./scripts/create-release-key.sh`. It writes `~/.stillhere/stillhere-release.jks` and `~/.stillhere/release.properties` with a random password. Back up both files, for example in a password manager. Every later release must be signed with this same key, or Android refuses to install it as an update. If the key is lost, users have to uninstall StillHere, which deletes their archive, before they can install a new build.
+2. Raise `versionCode` (and usually `versionName`) in `app/build.gradle` for each new release.
+3. Run `./scripts/build-release.sh`. The APK is at `build/release/StillHere-<version>.apk`. In Android Studio, **Build → Generate App Bundles or APKs → APK** with the `release` build type uses the same key through `app/build.gradle`.
+
+A release build cannot be installed over a debug build, because they are signed with different keys. Uninstall the debug build first. Release builds also don't write the capture trace to the log, so use a debug build when diagnosing missed messages.
+
 ## Terms of use
 
 On first launch StillHere shows its terms of use, and the user must tick a consent box before continuing. The terms cover what the app reads, use on the user's own device only, the user's responsibility for saved content, independence from WhatsApp and Meta, and the absence of any warranty. Until the terms are accepted, the archive does not open, notifications are not saved, and shared files are refused. The accepted version and date are stored on the phone and shown under **Settings → About → Terms of use**. The text lives in `app/src/main/java/com/stillhere/archive/data/Terms.java`. Raising `Terms.VERSION` asks every user to accept again.
