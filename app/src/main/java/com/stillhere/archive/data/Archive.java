@@ -116,6 +116,7 @@ public final class Archive extends SQLiteOpenHelper {
         SQLiteDatabase db = getWritableDatabase();
         boolean saved = false;
         WhatsAppFiles.Index documents = null;
+        WhatsAppFiles.Index videos = null;
         db.beginTransactionNonExclusive();
         try {
             ArchiveCrypto keys = crypto();
@@ -141,17 +142,17 @@ public final class Archive extends SQLiteOpenHelper {
                     entry.attachment(), entry.mediaType());
                 String document = media && !tryAttachment ? WhatsAppFiles.documentName(entry.text()) : null;
                 if (document != null && !AttachmentStore.hasFile(db, id)) {
-                    if (documents == null) documents = documentIndex();
+                    if (documents == null) documents = documentIndex(true, false);
                     WhatsAppFiles.Found file = documents == null ? null : documents.find(document, entry.eventTime());
                     boolean copied = file != null && AttachmentStore.store(db, resolver, keys, id, file.uri(), file.mime());
                     if (copied) attached = true;
                     else if (documents != null) waitingDocuments.add(id);
                 }
                 if (media && !tryAttachment && WhatsAppFiles.isVideoLabel(entry.text()) && !AttachmentStore.hasFile(db, id)) {
-                    if (documents == null) documents = documentIndex();
-                    boolean copied = documents != null && attachNearbyVideo(db, keys, documents, id, entry.eventTime());
+                    if (videos == null) videos = documentIndex(false, true);
+                    boolean copied = videos != null && attachNearbyVideo(db, keys, videos, id, entry.eventTime());
                     if (copied) attached = true;
-                    else if (documents != null) waitingDocuments.add(id);
+                    else if (videos != null) waitingDocuments.add(id);
                 }
                 if (inserted && !hasText && !attached) {
                     db.delete("messages", "id = ?", new String[]{Long.toString(id)});
@@ -176,9 +177,10 @@ public final class Archive extends SQLiteOpenHelper {
     }
 
     /** Null when no WhatsApp folder is linked, so callers can tell "not linked" from "not found". */
-    private WhatsAppFiles.Index documentIndex() {
+    private WhatsAppFiles.Index documentIndex(boolean documents, boolean videos) {
         List<Uri> folders = WhatsAppFiles.readable(resolver, settings.mediaFolders());
-        return folders.isEmpty() ? null : WhatsAppFiles.index(resolver, folders);
+        if (folders.isEmpty()) return null;
+        return WhatsAppFiles.index(resolver, folders, documents, videos);
     }
 
     public boolean documentsLinked() {
@@ -187,7 +189,7 @@ public final class Archive extends SQLiteOpenHelper {
 
     /** How many files the linked folders show, so linking the wrong folder can be pointed out. */
     public int linkedDocumentCount() {
-        WhatsAppFiles.Index index = documentIndex();
+        WhatsAppFiles.Index index = documentIndex(true, true);
         return index == null ? 0 : index.size();
     }
 
@@ -202,9 +204,7 @@ public final class Archive extends SQLiteOpenHelper {
      * With no ids, every saved document message without a file is tried. Returns how many were attached.
      */
     public int findDocuments(List<Long> ids) {
-        if (!settings.mediaEnabled()) return 0;
-        WhatsAppFiles.Index documents = documentIndex();
-        if (documents == null) return 0;
+        if (!settings.mediaEnabled() || !documentsLinked()) return 0;
         List<Message> candidates = new ArrayList<>();
         if (ids == null) {
             for (Message msg : read(getReadableDatabase().rawQuery(SELECT
@@ -217,6 +217,16 @@ public final class Archive extends SQLiteOpenHelper {
                 if (msg != null) candidates.add(msg);
             }
         }
+        boolean needDocuments = false;
+        boolean needVideos = false;
+        for (Message msg : candidates) {
+            if (msg.attachment() != null || msg.imported()) continue;
+            if (WhatsAppFiles.isVideoLabel(msg.text())) needVideos = true;
+            else if (WhatsAppFiles.documentName(msg.text()) != null) needDocuments = true;
+        }
+        if (!needDocuments && !needVideos) return 0;
+        WhatsAppFiles.Index documents = documentIndex(needDocuments, needVideos);
+        if (documents == null) return 0;
         int attached = 0;
         ArchiveCrypto keys = crypto();
         SQLiteDatabase db = getWritableDatabase();
@@ -272,7 +282,7 @@ public final class Archive extends SQLiteOpenHelper {
      * to confirm. Null when no WhatsApp folder is linked.
      */
     public List<WhatsAppFiles.Found> videoCandidates(long id) {
-        WhatsAppFiles.Index index = documentIndex();
+        WhatsAppFiles.Index index = documentIndex(false, true);
         if (index == null) return null;
         Message msg = message(id);
         if (msg == null) return new ArrayList<>();

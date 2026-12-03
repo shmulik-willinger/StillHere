@@ -46,7 +46,7 @@ public final class WhatsAppFiles {
     /** The file name in a WhatsApp document notification, or null when the text is not one. */
     public static String documentName(String text) {
         if (text == null) return null;
-        String line = text.trim();
+        String line = stripMarks(text).trim();
         int newline = line.indexOf('\n');
         if (newline >= 0) line = line.substring(0, newline).trim();
         if (!line.startsWith(DOCUMENT_MARK)) return null;
@@ -61,14 +61,28 @@ public final class WhatsAppFiles {
 
     /** True for WhatsApp's video notification: "🎥 Video", or "🎥 " followed by the caption. */
     public static boolean isVideoLabel(String text) {
-        return text != null && text.trim().startsWith(VIDEO_MARK);
+        return text != null && stripMarks(text).trim().startsWith(VIDEO_MARK);
     }
 
     /** The caption of a video label, or "" when the label is only WhatsApp's word for "Video". */
     public static String videoCaption(String text) {
         if (!isVideoLabel(text)) return text == null ? "" : text;
-        String rest = text.trim().substring(VIDEO_MARK.length()).trim();
+        String rest = stripMarks(text).trim().substring(VIDEO_MARK.length()).trim();
         return rest.matches("\\S*") ? "" : rest;
+    }
+
+    /**
+     * How names are compared. A notification trims and reflows the file name, so "    -3  2017-2018.pdf"
+     * on disk shows as "-3 2017-2018.pdf"; Hebrew and Arabic names also gain invisible direction marks.
+     */
+    static String matchKey(String name) {
+        String plain = stripMarks(java.text.Normalizer.normalize(name, java.text.Normalizer.Form.NFC));
+        return plain.replaceAll("\\s+", " ").trim().toLowerCase(java.util.Locale.ROOT);
+    }
+
+    /** Removes invisible text-direction marks that right-to-left text often carries. */
+    private static String stripMarks(String text) {
+        return text.replaceAll("[\\u200E\\u200F\\u202A-\\u202E\\u2066-\\u2069\\uFEFF]", "");
     }
 
     private static boolean hasExtension(String name) {
@@ -89,14 +103,16 @@ public final class WhatsAppFiles {
     }
 
     /** Lists the documents in the linked folders once, so several messages can be matched in one pass. */
-    static Index index(ContentResolver resolver, List<Uri> folders) {
-        Index index = new Index();
+    /** Only the folders that are asked for are listed: WhatsApp's video folders can hold thousands of files. */
+    static Index index(ContentResolver resolver, List<Uri> folders, boolean documents, boolean videos) {
+        Index index = new Index(documents, videos);
         for (Uri tree : folders) {
             try {
                 // A folder picked further down, such as "WhatsApp Video" itself, sets the kind from its own name.
                 String root = DocumentsContract.getTreeDocumentId(tree);
                 String leaf = root.substring(Math.max(root.lastIndexOf('/'), root.lastIndexOf(':')) + 1);
-                walk(resolver, tree, root, 0, folderKind(leaf, null), index);
+                Kind picked = folderKind(leaf, null);
+                if (picked == null || index.wants(picked)) walk(resolver, tree, root, 0, picked, index);
             } catch (RuntimeException error) {
                 // A folder that was moved or whose grant was revoked is skipped; the type only, no paths.
                 android.util.Log.w("StillHere", "WhatsApp folder unreadable: " + error.getClass().getSimpleName());
@@ -120,14 +136,15 @@ public final class WhatsAppFiles {
                 if (id == null || name == null) continue;
                 if (DocumentsContract.Document.MIME_TYPE_DIR.equals(mime)) {
                     Kind inside = folderKind(name, kind);
-                    if (depth < MAX_DEPTH && (inside != null || followed(name))) folders.add(new String[]{id, name});
+                    boolean wanted = inside == null ? followed(name) : index.wants(inside);
+                    if (depth < MAX_DEPTH && wanted) folders.add(new String[]{id, name});
                 } else {
                     long modified = rows.isNull(3) ? 0 : rows.getLong(3);
                     long size = rows.isNull(4) ? -1 : rows.getLong(4);
                     Found file = new Found(DocumentsContract.buildDocumentUriUsingTree(tree, id), name, mime, modified, size);
                     // Files at the top of an unrecognised picked folder are treated as documents, matched by name.
-                    if (kind == Kind.VIDEO) index.addVideo(file);
-                    else if (kind == Kind.DOCUMENT || depth == 0) index.addDocument(file);
+                    if (kind == Kind.VIDEO && index.videos) index.addVideo(file);
+                    else if ((kind == Kind.DOCUMENT || (kind == null && depth == 0)) && index.documents) index.addDocument(file);
                 }
             }
         }
@@ -156,16 +173,27 @@ public final class WhatsAppFiles {
 
     static final class Index {
         private final Map<String, List<Found>> byName = new HashMap<>();
-        private final List<Found> videos = new ArrayList<>();
+        private final List<Found> videoFiles = new ArrayList<>();
+        private final boolean documents;
+        private final boolean videos;
         private int files;
 
+        private Index(boolean documents, boolean videos) {
+            this.documents = documents;
+            this.videos = videos;
+        }
+
+        private boolean wants(Kind kind) {
+            return kind == Kind.DOCUMENT ? documents : videos;
+        }
+
         private void addDocument(Found file) {
-            byName.computeIfAbsent(file.name(), key -> new ArrayList<>()).add(file);
+            byName.computeIfAbsent(matchKey(file.name()), key -> new ArrayList<>()).add(file);
             ++files;
         }
 
         private void addVideo(Found file) {
-            videos.add(file);
+            videoFiles.add(file);
             ++files;
         }
 
@@ -178,7 +206,7 @@ public final class WhatsAppFiles {
          */
         List<Found> videosFor(long messageTime, boolean nearOnly, java.util.function.Predicate<String> claimed) {
             List<Found> result = new ArrayList<>();
-            for (Found file : videos) {
+            for (Found file : videoFiles) {
                 if (claimed.test(file.name())) continue;
                 if (file.modified() <= 0 || file.modified() < messageTime - VIDEO_BEFORE) continue;
                 if (nearOnly && file.modified() > messageTime + VIDEO_AFTER) continue;
@@ -190,7 +218,7 @@ public final class WhatsAppFiles {
 
         /** The newest file with this exact name saved no earlier than shortly before the message. */
         Found find(String name, long messageTime) {
-            List<Found> matches = byName.get(name);
+            List<Found> matches = byName.get(matchKey(name));
             if (matches == null) return null;
             Found best = null;
             for (Found file : matches) {

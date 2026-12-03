@@ -69,6 +69,8 @@ public final class MainActivity extends Activity {
     private int requestNumber;
     private CancellationSignal prompt;
     private String pendingExport;
+    /** Bumped when a "Looking…" dialog is cancelled or replaced, so a late result is dropped. */
+    private int lookup;
     /** The document message to fetch once the user has linked WhatsApp's folder, or -1. */
     private long pendingDocument = -1;
     private Dialog dialog;
@@ -265,6 +267,9 @@ public final class MainActivity extends Activity {
     }
 
     private void showDialog(Dialog shown) {
+        // A slow lookup can finish after the user has left this screen; Android crashes the app
+        // (BadTokenException) if a dialog is shown on an activity that is gone.
+        if (isFinishing() || isDestroyed()) return;
         dismissOverlays();
         shown.setOnDismissListener(closed -> {
             if (dialog == closed) dialog = null;
@@ -473,11 +478,13 @@ public final class MainActivity extends Activity {
      */
     void findDocument(Archive.Message message) {
         if (!mediaOn(() -> findDocument(message))) return;
+        int request = looking("Looking for the document in WhatsApp’s files…");
         app.runOnDisk(() -> {
             if (!app.archive().documentsLinked()) return null;
             app.archive().findDocuments(java.util.List.of(message.id()));
             return java.util.Optional.ofNullable(app.archive().message(message.id()));
         }, found -> {
+            if (!current(request)) return;
             if (found == null) {
                 askToLinkFolder(message);
                 return;
@@ -489,7 +496,31 @@ public final class MainActivity extends Activity {
                 return;
             }
             notOnPhone(message, "document");
-        }, this::storageError);
+        }, () -> {
+            if (current(request)) storageError();
+        });
+    }
+
+    /** Shows a cancellable "Looking…" dialog while WhatsApp's folder is searched, and returns its number. */
+    private int looking(String message) {
+        int request = ++lookup;
+        LinearLayout content = ui.row();
+        content.setGravity(Gravity.CENTER_VERTICAL);
+        ui.pad(content, 24, 20, 24, 8);
+        content.addView(new android.widget.ProgressBar(this), new LinearLayout.LayoutParams(ui.dp(36), ui.dp(36)));
+        ui.gap(content, 16);
+        content.addView(ui.text(message, 15, ui.ink, false), new LinearLayout.LayoutParams(0, Ui.WRAP, 1));
+        show(new AlertDialog.Builder(this).setView(content)
+            .setNegativeButton("Cancel", (d, w) -> ++lookup)
+            .setOnCancelListener(d -> ++lookup));
+        return request;
+    }
+
+    /** True when the lookup is still wanted: not cancelled, not superseded, and the screen is still here. */
+    private boolean current(int request) {
+        if (request != lookup || isFinishing() || isDestroyed()) return false;
+        dismissOverlays();
+        return true;
     }
 
     /** Saving files needs All available formats; offers to turn it on and then carries on. */
@@ -522,12 +553,16 @@ public final class MainActivity extends Activity {
      */
     void findVideo(Archive.Message message) {
         if (!mediaOn(() -> findVideo(message))) return;
+        int request = looking("Looking for the video in WhatsApp’s files…");
         app.runOnDisk(() -> java.util.Optional.ofNullable(app.archive().videoCandidates(message.id())), found -> {
+            if (!current(request)) return;
             java.util.List<WhatsAppFiles.Found> candidates = found.orElse(null);
             if (candidates == null) askToLinkFolder(message);
             else if (candidates.isEmpty()) notOnPhone(message, "video");
             else confirmVideo(message, candidates, 0);
-        }, this::storageError);
+        }, () -> {
+            if (current(request)) storageError();
+        });
     }
 
     private void confirmVideo(Archive.Message message, java.util.List<WhatsAppFiles.Found> candidates, int index) {
