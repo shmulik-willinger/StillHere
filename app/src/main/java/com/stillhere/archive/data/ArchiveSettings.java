@@ -91,7 +91,7 @@ public final class ArchiveSettings {
     }
 
     public boolean mediaEnabled() {
-        return prefs.getBoolean("capture_media", false);
+        return prefs.getBoolean("capture_media", true);
     }
 
     public void setMediaEnabled(boolean enabled) {

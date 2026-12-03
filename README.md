@@ -14,7 +14,7 @@ For an offline debug build with Android SDK Platform 36 and Build-Tools 36.0.0 a
 ## Using the archive
 
 - **Chats** lists conversations and provides search across saved titles, names, and message text.- Open **Settings → Save messages from** to choose **All chats** (the default), **1:1 chats only**, or **Groups only**. The choice applies to new notifications. Files shared to StillHere are always kept.
-- Open **Settings → Save formats** to switch between **Text only** (the default) and **All available formats**. Switching modes affects new saves. Copies already in the archive stay until deleted or expired.
+- Open **Settings → Save formats** to switch between **All available formats** (the default) and **Text only**. Switching modes affects new saves. Copies already in the archive stay until deleted or expired.
 - If WhatsApp provides a readable file in the notification, **All available formats** saves it automatically. If the full file is only available in WhatsApp, use Android’s **Share → StillHere** while you can still access it. Imported items appear under **Shared files**. Each file can be up to 100 MB. The share screen accepts up to 20 files at a time.
 - Tap an attachment to open it with an installed viewer or use **Save a copy** to write a file you choose. The encrypted archive still retains its own copy.
 - **Settings** offers 1, 7, 30, or 90 days of retention, or manual deletion only. The default is 30 days. The period starts from the timestamp provided by the notification, or the import time for files shared directly. Expired entries are hidden when the archive is queried and removed when the app opens, when retention changes, or during scheduled cleanup.
