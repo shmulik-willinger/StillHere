@@ -44,9 +44,9 @@ import java.io.OutputStream;
 
 public final class MainActivity extends Activity {
     static final String OPEN_SETTINGS = "com.stillhere.archive.OPEN_SETTINGS";
-    /** Shown in Settings → About. The address is a placeholder until a real inbox exists. */
+    /** Shown in Settings → About. Tapping the maker's row opens this LinkedIn profile for feedback. */
     static final String MAKER = "Shmulik Willinger";
-    static final String FEEDBACK_EMAIL = "hello@stillhere.com";
+    static final String LINKEDIN = "https://www.linkedin.com/in/shmulikwillinger";
     private static final int CONFIRM_DEVICE = 29;
     private static final int EXPORT_ATTACHMENT = 30;
     private static final int LINK_FOLDER = 31;
@@ -331,19 +331,22 @@ public final class MainActivity extends Activity {
      * Opens a new email to the feedback address with the app and phone details filled in. Only the
      * version and device details are added. No messages or other archive content are attached.
      */
-    void sendFeedback() {
-        String details = "\n\n—\nStillHere " + versionName() + " · Android " + Build.VERSION.RELEASE
-            + " · " + Build.MANUFACTURER + " " + Build.MODEL;
-        Intent mail = new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"))
-            .putExtra(Intent.EXTRA_EMAIL, new String[]{FEEDBACK_EMAIL})
-            .putExtra(Intent.EXTRA_SUBJECT, "StillHere feedback")
-            .putExtra(Intent.EXTRA_TEXT, details);
+    /** Opens the maker's LinkedIn profile, in the LinkedIn app when it is installed, else in a browser. */
+    void openLinkedIn() {
+        Uri profile = Uri.parse(LINKEDIN);
+        Intent app = new Intent(Intent.ACTION_VIEW, profile).setPackage("com.linkedin.android");
         try {
-            startActivity(mail);
+            startActivity(app);
+            return;
+        } catch (ActivityNotFoundException notInstalled) {
+            // Fall through to any browser.
+        }
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, profile).addCategory(Intent.CATEGORY_BROWSABLE));
         } catch (ActivityNotFoundException error) {
             getSystemService(android.content.ClipboardManager.class)
-                .setPrimaryClip(ClipData.newPlainText("Feedback email", FEEDBACK_EMAIL));
-            Toast.makeText(this, "No email app found. " + FEEDBACK_EMAIL + " was copied.", Toast.LENGTH_LONG).show();
+                .setPrimaryClip(ClipData.newPlainText("LinkedIn profile", LINKEDIN));
+            Toast.makeText(this, "No browser found. The LinkedIn link was copied.", Toast.LENGTH_LONG).show();
         }
     }
 

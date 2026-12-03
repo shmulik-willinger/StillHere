@@ -140,7 +140,8 @@ final class SettingsScreen {
         LinearLayout about = card();
         about.addView(aboutHeader());
         rule(about);
-        row(about, "chat", "Send feedback", MainActivity.FEEDBACK_EMAIL, host::sendFeedback, false);
+        row(about, "chat", "Made by " + MainActivity.MAKER, "For feedback, message me on LinkedIn",
+            host::openLinkedIn, false);
         content.addView(about);
         ui.space(content, 18);
         TextView note = ui.text("Saved messages and attachments are encrypted on this phone. Hidden previews and messages that don’t produce a notification may be missed.", 13, ui.muted, false);
@@ -187,7 +188,7 @@ final class SettingsScreen {
         refreshing = false;
     }
 
-    /** The app's mark, name, version and maker. It is information only, so it has no chevron and no tap. */
+    /** The app's mark, name, version and terms. It is information only, so it has no chevron and no tap. */
     private View aboutHeader() {
         LinearLayout row = ui.row();
         ui.pad(row, 16, 12, 16, 12);
@@ -201,8 +202,9 @@ final class SettingsScreen {
         LinearLayout labels = ui.column();
         labels.addView(ui.text(host.getString(R.string.app_name), 15, ui.ink, true));
         ui.space(labels, 4);
-        labels.addView(ui.text("Version " + host.versionName() + " · Made by " + MainActivity.MAKER,
-            13, ui.muted, false));
+        labels.addView(ui.text("Version " + host.versionName(), 13, ui.muted, false));
+        ui.space(labels, 2);
+        labels.addView(ui.text("Free to use · No license required", 13, ui.muted, false));
         row.addView(labels, new LinearLayout.LayoutParams(0, Ui.WRAP, 1));
         row.setFocusable(true);
         return row;
