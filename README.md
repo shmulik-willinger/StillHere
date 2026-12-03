@@ -39,7 +39,7 @@ When a WhatsApp message arrives, your phone shows a notification. StillHere quie
 - **Text, photos, voice notes, documents and videos.** You can view them all inside the app, and voice notes play right in the chat.
 - **Private by design.** StillHere has no internet access, needs no account, and never sends anything anywhere. Everything is encrypted and stays on your phone.
 - **Hands-free.** Once it's set up, there's nothing to do. Open StillHere whenever you want to look something up.
-- **Free.** No ads, no subscription and no license required.
+- **Free and open source.** No ads, no subscription and no license fee. The code is available under the [MIT License](LICENSE).
 
 <table>
   <tr>
@@ -306,7 +306,7 @@ StillHere is meant for saving messages that were sent **to you**, on **your own 
 <summary><strong>Is StillHere really free?</strong></summary>
 <br>
 
-Yes. It's free to use and doesn't need a license, with no ads, subscriptions or in-app purchases.
+Yes. It's free to use, with no ads, subscriptions or in-app purchases, and its source code is open under the [MIT License](LICENSE).
 </details>
 
 <details>
@@ -380,6 +380,12 @@ Run `./gradlew :app:assembleDebug :app:lintDebug`. On a device, check each of th
 </details>
 
 ---
+
+## License
+
+StillHere is licensed under the [MIT License](LICENSE).
+
+The Gradle wrapper files (`gradlew`, `gradlew.bat` and `gradle/wrapper/gradle-wrapper.jar`) are part of Gradle and stay under the Apache License 2.0, as stated in the script headers and in the license file inside the jar. The MIT License doesn't apply to them.
 
 ## Terms and trademarks
 
