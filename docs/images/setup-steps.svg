@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-label="Setup in four steps: install the app, accept the terms, allow notification access, link WhatsApp files">
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0A574A" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <style>
+    text { font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+    .num { font-size: 18px; font-weight: 700; fill: #FFFFFF; }
+    .title { font-size: 19px; font-weight: 700; fill: #14261F; }
+    .body { font-size: 14px; fill: #4F6359; }
+    .ui { font-size: 13px; fill: #14261F; }
+  </style>
+  <rect width="1200" height="430" rx="28" fill="#F3F8F4"/>
+
+  <!-- Step 1 -->
+  <g filter="url(#shadow)"><rect x="30" y="30" width="270" height="370" rx="22" fill="#FFFFFF"/></g>
+  <circle cx="66" cy="66" r="18" fill="#0A574A"/><text x="66" y="72" class="num" text-anchor="middle">1</text>
+  <text x="96" y="72" class="title">Install the app</text>
+  <rect x="62" y="104" width="206" height="150" rx="16" fill="#F3F6F2"/>
+  <rect x="92" y="122" width="44" height="44" rx="12" fill="#0A574A"/>
+  <path transform="translate(92,122) scale(0.41)" fill="#C5F1D9" d="M41,36 H67 A8,8 0,0 1,75 44 V60 A8,8 0,0 1,67 68 H52 L43,74 V68 H41 A8,8 0,0 1,33 60 V44 A8,8 0,0 1,41 36 Z"/>
+  <text x="146" y="140" font-size="12" font-weight="700" fill="#14261F">StillHere-1.0.0.apk</text>
+  <text x="148" y="158" class="ui" fill="#4F6359" style="fill:#4F6359">105 kB</text>
+  <rect x="92" y="194" width="146" height="40" rx="20" fill="#0A574A"/>
+  <text x="165" y="219" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">Install</text>
+  <text x="62" y="292" class="body">Download the APK on your</text>
+  <text x="62" y="314" class="body">Android phone, open it and</text>
+  <text x="62" y="336" class="body">tap Install.</text>
+
+  <!-- Step 2 -->
+  <g filter="url(#shadow)"><rect x="320" y="30" width="270" height="370" rx="22" fill="#FFFFFF"/></g>
+  <circle cx="356" cy="66" r="18" fill="#0A574A"/><text x="356" y="72" class="num" text-anchor="middle">2</text>
+  <text x="386" y="72" class="title">Accept the terms</text>
+  <rect x="352" y="104" width="206" height="150" rx="16" fill="#F3F6F2"/>
+  <rect x="372" y="122" width="150" height="8" rx="4" fill="#C9D5CB"/>
+  <rect x="372" y="140" width="166" height="8" rx="4" fill="#DDE7DE"/>
+  <rect x="372" y="156" width="120" height="8" rx="4" fill="#DDE7DE"/>
+  <rect x="372" y="180" width="22" height="22" rx="5" fill="#0A574A"/>
+  <path d="M377,191 l4,4 l8,-9" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="404" y="190" font-size="12" fill="#14261F">I will use StillHere only</text>
+  <text x="404" y="205" font-size="12" fill="#14261F">on my own device…</text>
+  <rect x="372" y="214" width="166" height="28" rx="14" fill="#0A574A"/>
+  <text x="455" y="233" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Accept and continue</text>
+  <text x="352" y="292" class="body">Open StillHere, read the</text>
+  <text x="352" y="314" class="body">short terms of use, tick the</text>
+  <text x="352" y="336" class="body">box and accept.</text>
+
+  <!-- Step 3 -->
+  <g filter="url(#shadow)"><rect x="610" y="30" width="270" height="370" rx="22" fill="#FFFFFF"/></g>
+  <circle cx="646" cy="66" r="18" fill="#0A574A"/><text x="646" y="72" class="num" text-anchor="middle">3</text>
+  <text x="676" y="72" class="title">Allow notifications</text>
+  <rect x="642" y="104" width="206" height="150" rx="16" fill="#F3F6F2"/>
+  <text x="660" y="132" font-size="13" font-weight="700" fill="#4F6359">Notification access</text>
+  <rect x="660" y="146" width="170" height="1" fill="#DDE7DE"/>
+  <text x="660" y="176" class="ui" font-weight="700">StillHere ·</text>
+  <text x="660" y="195" class="ui" font-weight="700">Message archive</text>
+  <rect x="784" y="167" width="46" height="26" rx="13" fill="#0A574A"/><circle cx="817" cy="180" r="9" fill="#FFFFFF"/>
+  <rect x="660" y="212" width="170" height="1" fill="#DDE7DE"/>
+  <text x="660" y="236" font-size="12" fill="#4F6359">Allow</text>
+  <text x="642" y="292" class="body">In Settings, tap Open Android</text>
+  <text x="642" y="314" class="body">settings and turn StillHere on.</text>
+  <text x="642" y="336" class="body">This is how it sees messages.</text>
+
+  <!-- Step 4 -->
+  <g filter="url(#shadow)"><rect x="900" y="30" width="270" height="370" rx="22" fill="#FFFFFF"/></g>
+  <circle cx="936" cy="66" r="18" fill="#0A574A"/><text x="936" y="72" class="num" text-anchor="middle">4</text>
+  <text x="966" y="72" class="title">Link WhatsApp files</text>
+  <rect x="932" y="104" width="206" height="150" rx="16" fill="#F3F6F2"/>
+  <path d="M960,128 h26 l7,8 h38 a5,5 0 0 1 5,5 v34 a5,5 0 0 1 -5,5 h-71 a5,5 0 0 1 -5,-5 v-42 a5,5 0 0 1 5,-5 z" fill="#FFD583"/>
+  <text x="1048" y="150" class="ui" font-weight="700">Media</text>
+  <text x="1048" y="168" font-size="11" fill="#4F6359">WhatsApp</text>
+  <rect x="952" y="200" width="166" height="34" rx="17" fill="#0A574A"/>
+  <text x="1035" y="222" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Use this folder</text>
+  <text x="932" y="292" class="body">Tap a document or video once,</text>
+  <text x="932" y="314" class="body">then Use this folder and Allow.</text>
+  <text x="932" y="336" class="body">Optional, but needed for files.</text>
+</svg>
