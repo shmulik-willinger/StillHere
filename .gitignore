@@ -1,6 +1,10 @@
 .gradle/
 .idea/
-build/
+build/*
+# The release APK people install is kept in the repo; all other build output is not.
+!build/release/
+**/build/
+!/build/
 local.properties
 *.iml
 .DS_Store
