@@ -90,14 +90,19 @@ StillHere saves messages by reading the WhatsApp notifications on your phone, so
 
 To save battery, some phones stop apps that run in the background, and messages that arrive while StillHere is stopped aren't saved. If StillHere shows an **Allow background activity** card in **Settings**, tap **Allow**, or tap **Open app settings** and choose **Battery → Unrestricted**.
 
-### Step 5: Link your WhatsApp files *(for documents and videos)*
+### Step 5: Link your WhatsApp files *(recommended)*
 
-WhatsApp doesn't put documents and videos inside its notifications, so StillHere copies them from WhatsApp's own folder on your phone. You only need to give it access once:
+WhatsApp doesn't put documents and videos inside its notifications, so StillHere copies them from WhatsApp's own folder on your phone. Give it access once, right after installing:
 
-1. In a saved chat, tap a document or video that says **"Tap to get the file from WhatsApp"**. You can also go to **Settings → WhatsApp files**.
-2. Android opens WhatsApp's **Media** folder. Tap **Use this folder**, then **Allow**.
+1. In StillHere, open **Settings**. Until it's linked, the **WhatsApp files** row is shown in **red** with the words **"Not linked"**.
+2. Tap **WhatsApp files**. Android opens WhatsApp's **Media** folder.
+3. Tap **Use this folder**, then **Allow**.
+4. The row turns back to normal and reads **"Linked · documents and videos are copied from WhatsApp"**.
 
-Text, photos and voice notes work without this step.
+> [!TIP]
+> **Using WhatsApp Business too?** Tap **WhatsApp files** again and choose **Link WhatsApp Business folder**.
+
+If you skip this step, text, photos and voice notes are still saved. Documents and videos then show **"Tap to get the file from WhatsApp"**, and tapping one takes you through the same steps.
 
 ### Check that it works
 
@@ -248,7 +253,7 @@ WhatsApp doesn't always include the picture in its notification. This happens, f
 <summary><strong>Documents and videos say "Tap to get the file from WhatsApp". What should I do?</strong></summary>
 <br>
 
-Tap it. The first time, StillHere asks you to link WhatsApp's **Media** folder (step 5 of the setup guide). After that, StillHere finds the file and keeps its own encrypted copy, which stays available even if the file is later deleted from WhatsApp. StillHere also checks automatically a few times in the minutes after the message arrives. If the file isn't found, open the chat in WhatsApp, download the file, and tap it again in StillHere.
+Link WhatsApp's **Media** folder (step 5 of the setup guide). If **Settings → WhatsApp files** is red, it isn't linked yet. You can also just tap the document or video, and StillHere asks you to link the folder. Once it's linked, StillHere finds the file and keeps its own encrypted copy, which stays available even if the file is later deleted from WhatsApp. StillHere also checks automatically a few times in the minutes after the message arrives. If the file isn't found, open the chat in WhatsApp, download the file, and tap it again in StillHere.
 </details>
 
 <details>

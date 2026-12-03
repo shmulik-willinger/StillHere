@@ -72,7 +72,7 @@
   <text x="1048" y="168" font-size="11" fill="#4F6359">WhatsApp</text>
   <rect x="952" y="200" width="166" height="34" rx="17" fill="#0A574A"/>
   <text x="1035" y="222" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Use this folder</text>
-  <text x="932" y="292" class="body">Tap a document or video once,</text>
-  <text x="932" y="314" class="body">then Use this folder and Allow.</text>
-  <text x="932" y="336" class="body">Optional, but needed for files.</text>
+  <text x="932" y="292" class="body">In Settings, tap WhatsApp files</text>
+  <text x="932" y="314" class="body">(red until linked), then Use</text>
+  <text x="932" y="336" class="body">this folder and Allow.</text>
 </svg>
